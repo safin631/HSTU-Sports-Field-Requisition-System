@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking History</title>
+    <style>
+        body {
+            background: url("/static/images/field2.jpg") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+        }
+        .container {
+            background-color: rgba(0,0,0,0.7);
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+        h2 { 
+            text-align: center; 
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: rgba(255,255,255,0.2);
+        }
+        tr:nth-child(even) {
+            background-color: rgba(255,255,255,0.1);
+        }
+        tr:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        .btn-cancel {
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-cancel:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Booking History (Upcoming Week)</h2>
+        <table>
+            <tr>
+                <th>Tournament</th>
+                <th>Sport</th>
+                <th>Field</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.tournament }}</td>
+                <td>{{ booking.sport }}</td>
+                <td>{{ booking.field }}</td>
+                <td>{{ booking.date|date:"F j, Y" }}</td>
+                <td>
+                    <form method="post" action="{% url 'cancel_booking' booking.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-cancel">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No bookings found for upcoming week.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

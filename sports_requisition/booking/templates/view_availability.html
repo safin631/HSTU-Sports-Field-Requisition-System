@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Availability</title>
+    {% load static %}
+    <style>
+        body {
+            background: url("{% static 'images/field2.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+        }
+        .container {
+            background-color: rgba(0,0,0,0.75);
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 26px;
+            color: #ffcc00;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        th {
+            background-color: rgba(255, 204, 0, 0.3);
+            color: #fff;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        .available {
+            color: #ffa726; /* orange */
+            font-weight: bold;
+        }
+        .booked {
+            color: #66bb6a; /* green */
+            font-weight: bold;
+        }
+        @media(max-width: 600px) {
+            .container { margin: 30px 15px; padding: 25px 20px; }
+            h2 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>View Field Booking Availability</h2>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Field</th>
+                <th>Sport</th>
+                <th>Booked By</th>
+                <th>Status</th>
+            </tr>
+            
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.date }}</td>
+                <td>{{ booking.field }}</td>
+                <td>{{ booking.sport }}</td>
+                <td>
+                    {% if booking.is_booked %}
+                        {{ booking.booked_by }} 
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td class="{% if booking.is_booked %}booked{% else %}available{% endif %}">
+                    {% if booking.is_booked %}Booked{% else %}Available{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
